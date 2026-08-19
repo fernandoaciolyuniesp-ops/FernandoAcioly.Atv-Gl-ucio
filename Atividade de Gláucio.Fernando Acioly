@@ -1,0 +1,15 @@
+alturas, generos = [], []
+
+for i in range(15):
+    h = float(input(f"Pessoa {i+1} - Qual a sua altura: ").replace(',', '.'))
+    g = input("Digite o gênero (M ou F): ").upper()
+    alturas.append(h)
+    generos.append(g)
+
+homens = [alturas[i] for i in range(15) if generos[i] == 'M']
+
+print(f"\n--- RESULTADOS ---")
+print(f"Maior altura: {max(alturas)}")
+print(f"Menor altura: {min(alturas)}")
+print(f"Média dos homens: {sum(homens)/len(homens) if homens else 0:.2f}")
+print(f"Número de mulheres: {generos.count('F')}")
